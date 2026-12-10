@@ -1,7 +1,5 @@
 """Comparison calculations for canonical MarketPulse price rows."""
 
-import os
-
 
 def index_by_date(prices):
     return {row["date"]: row for row in prices}
