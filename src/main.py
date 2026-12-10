@@ -1,20 +1,17 @@
 import json
 from pathlib import Path
 
-
 from analytics import (
     align_series,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-
 from providers.bloomberg_provider import (
     ACCESS_MODE,
     load_bloomberg_sample,
     normalize_bloomberg_history,
 )
-
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
 
@@ -54,9 +51,7 @@ def build_market_snapshot():
         "benchmark": benchmark,
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
-        "relative_performance": calculate_relative_performance(
-            instrument_return, benchmark_return
-        ),
+        "relative_performance": calculate_relative_performance(instrument_return, benchmark_return),
         "instrument_base_100": calculate_base_100(aligned_instrument),
         "benchmark_base_100": calculate_base_100(aligned_benchmark),
     }
@@ -96,14 +91,26 @@ def main():
     print(f"Period return : {snapshot['benchmark_return']:.2f}%")
     print()
     print("Relative performance")
-    print(f"{instrument_ticker} vs {benchmark_ticker} : {snapshot['relative_performance']:+.2f} percentage points")
+    print(
+        f"{instrument_ticker} vs {benchmark_ticker} : "
+        f"{snapshot['relative_performance']:+.2f} percentage points"
+    )
     print()
     print("Common observations")
-    print(f"{len(instrument_base_100)} ({instrument_base_100[0]['date']} to {instrument_base_100[-1]['date']})")
+    print(
+        f"{len(instrument_base_100)} ({instrument_base_100[0]['date']} to "
+        f"{instrument_base_100[-1]['date']})"
+    )
     print()
     print("Base 100")
-    print(f"{instrument_ticker:<6}: {instrument_base_100[0]['value']:.2f} -> {instrument_base_100[-1]['value']:.2f}")
-    print(f"{benchmark_ticker:<6}: {benchmark_base_100[0]['value']:.2f} -> {benchmark_base_100[-1]['value']:.2f}")
+    print(
+        f"{instrument_ticker:<6}: {instrument_base_100[0]['value']:.2f} -> "
+        f"{instrument_base_100[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark_ticker:<6}: {benchmark_base_100[0]['value']:.2f} -> "
+        f"{benchmark_base_100[-1]['value']:.2f}"
+    )
 
 
 if __name__ == "__main__":
