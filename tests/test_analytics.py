@@ -4,6 +4,7 @@ from analytics import (
     align_series,
     calculate_base_100,
     calculate_period_return,
+    calculate_price_change,
     calculate_relative_performance,
 )
 
@@ -43,3 +44,7 @@ def test_period_return_rejects_zero_starting_close(prices):
 
 def test_relative_performance_is_in_percentage_points():
     assert calculate_relative_performance(6.48, 2.15) == pytest.approx(4.33)
+
+
+def test_price_change_uses_original_price_units(prices):
+    assert calculate_price_change(prices) == 20

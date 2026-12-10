@@ -35,3 +35,8 @@ def calculate_base_100(prices):
 def calculate_relative_performance(instrument_return, benchmark_return):
     """Return instrument outperformance in percentage points."""
     return instrument_return - benchmark_return
+
+
+def calculate_price_change(prices):
+    """Return the absolute price change across chronologically ordered rows."""
+    return prices[-1]["close"] - prices[0]["close"]
