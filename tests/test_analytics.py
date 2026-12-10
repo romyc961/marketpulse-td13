@@ -48,3 +48,8 @@ def test_relative_performance_is_in_percentage_points():
 
 def test_price_change_uses_original_price_units(prices):
     assert calculate_price_change(prices) == 20
+
+
+def test_price_change_rejects_empty_series():
+    with pytest.raises(ValueError, match="At least one price is required"):
+        calculate_price_change([])
