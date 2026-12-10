@@ -433,3 +433,11 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Continuous integration
+
+Ruff checks lint and formatting first. The pytest job runs only after lint succeeds.
+On the personal TD13 repository, the release workflow runs both checks again
+after a squash merge into `main`. Conventional Commits determine whether it
+creates an annotated SemVer tag. Use `feat:` for minor versions, `fix:` for
+patches and `feat!:` for breaking changes. Documentation alone creates no tag.
