@@ -39,4 +39,6 @@ def calculate_relative_performance(instrument_return, benchmark_return):
 
 def calculate_price_change(prices):
     """Return the absolute price change across chronologically ordered rows."""
+    if not prices:
+        raise ValueError("At least one price is required")
     return prices[-1]["close"] - prices[0]["close"]
